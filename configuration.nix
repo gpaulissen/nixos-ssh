@@ -36,5 +36,4 @@ in {
   services.openssh.settings.UsePAM = false;                         # Everything off that is not necessary
   services.openssh.settings.AllowUsers = [ "${username}" ];         # You can never be too strict
   services.openssh.settings.X11Forwarding = X11Forwarding;
-  programs.ssh.startAgent = true;
 }
