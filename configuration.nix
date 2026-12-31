@@ -4,8 +4,6 @@ let
   username = config.username;
   group = config.users.users.${username}.group or "users";
   home = config.users.users.${username}.home;
-  PasswordAuthentication = config.openssh.settings.PasswordAuthentication or true; # see git repo nixos/variables.nix.template
-  KbdInteractiveAuthentication = config.openssh.settings.KbdInteractiveAuthentication or false; # see git repo nixos/variables.nix.template
   X11Forwarding = config.openssh.settings.X11Forwarding or false; # idem
 in {
   system.activationScripts.ssh = ''
@@ -32,9 +30,13 @@ in {
   
   services.openssh.enable = true;
   services.openssh.settings.PermitRootLogin = "no";                 # NEVER something else
-  services.openssh.settings.PasswordAuthentication = PasswordAuthentication;
-  services.openssh.settings.KbdInteractiveAuthentication = KbdInteractiveAuthentication;
+  services.openssh.settings.PasswordAuthentication = false;
+  services.openssh.settings.KbdInteractiveAuthentication = false;
   services.openssh.settings.X11Forwarding = X11Forwarding;
   services.openssh.settings.UsePAM = false;                         # Everything off that is not necessary
   services.openssh.settings.AllowUsers = [ "${username}" ];         # You can never be too strict
+
+  users.users.${username}.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFecu6SFNrpcJk6L75ljy745zT1hsNhdA+DSSLHpBpzJ gpaulissen" # content of id_ed25519-macmini.pub
+  ];
 }
